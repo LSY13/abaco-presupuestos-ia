@@ -1,0 +1,9 @@
+# Proyecto de investigación y desarrollo · Ábaco
+
+Proyecto de prácticas (noviembre-diciembre de 2026): una solución comercial para Ábaco, desde la investigación de la
+necesidad hasta una maqueta funcional.
+
+| Fase | Documento |
+|---|---|
+| 1 · Investigación y elección | [dossier/01-investigacion.md](dossier/01-investigacion.md) |
+| Registro diario | [diario.md](diario.md) |
