@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuestos de fontanería</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Presupuestos de fontanería</h1>
+    <p class="aviso-ia">Esta herramienta usa inteligencia artificial para preparar el presupuesto.
+      El profesional lo revisa antes de enviarlo.</p>
+  </header>
+  <main>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer>Maqueta con datos de ejemplo · no subas fotos reales de clientes</footer>
+</body>
+</html>

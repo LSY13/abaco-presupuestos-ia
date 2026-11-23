@@ -4,3 +4,5 @@
 node_modules/
 __pycache__/
 registro-ayuda.md
+.venv/
+maqueta/subidas/

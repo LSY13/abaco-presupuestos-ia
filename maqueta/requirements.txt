@@ -1,0 +1,6 @@
+# Versiones mínimas; se fijarán las exactas en la fase de pruebas
+flask>=3.1
+google-genai>=1.0
+fpdf2>=2.8
+python-dotenv>=1.0
+pytest>=8  # solo para las pruebas

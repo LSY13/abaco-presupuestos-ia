@@ -1,0 +1,47 @@
+# Maqueta · Presupuestos con IA para fontanería
+
+Página web en la que un fontanero describe un trabajo con fotos, un vídeo corto y texto, y recibe un presupuesto
+con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su propia tarifa.
+
+## Requisitos (qué tiene que hacer)
+1. Preguntar qué información hay (fotos, vídeo o solo descripción) y pedirla una cosa cada vez.
+2. Aceptar fotos, un vídeo de 5 segundos como máximo (sin analizar el audio) y texto.
+3. Calcular el presupuesto con las partidas de CYPE y la tarifa de cada autónomo, que puede editar sus precios y
+   el precio de su hora según el horario.
+4. Dar un rango de precio mínimo-máximo.
+5. Mostrar el presupuesto en pantalla y en PDF.
+6. Avisar de que se usa IA al entrar en la web y en el presupuesto (art. 50 del Reglamento de IA).
+
+## Criterios de aceptación (cuándo está bien)
+- El presupuesto se obtiene en **menos de 15 minutos**.
+- Con los casos de ejemplo, el precio real queda dentro de un **±10 %** (si el real son 1.000 €, entre 900 € y 1.100 €).
+- Solo datos de ejemplo; la clave de Gemini nunca en el código ni en Git.
+
+## Estado
+| Parte | Estado |
+|---|---|
+| Estructura del proyecto | Funciona |
+| Recorrido de la web (preguntar qué hay, pedirlo paso a paso, resumen) y aviso de IA | Funciona (4 pruebas) |
+| Datos: 13 partidas de CYPE + 5 de ejemplo; tarifa de ejemplo | Funciona · el ejemplo está pendiente de confirmar con un fontanero |
+| Duración máxima del vídeo (5 s) | Pendiente (fase 2) |
+| IA, cálculo, PDF, despliegue | Pendiente |
+
+## Estructura
+| Ruta | Qué es |
+|---|---|
+| `app/` | Código de la web (Flask) |
+| `app/templates/` · `app/static/` | Páginas HTML y estilos |
+| `datos/partidas.json` | Partidas de fontanería (de CYPE), con precios editables |
+| `datos/tarifa.json` | Tarifa del autónomo: precio de la hora según el horario |
+| `datos/casos.json` | Casos de ejemplo con su precio real, para la prueba del ±10 % |
+| `pruebas/` | Pruebas automáticas (`python -m pytest pruebas`) |
+| `requirements.txt` | Librerías de Python |
+| `.env.example` | Plantilla de configuración (la real, `.env`, no se sube) |
+| `Dockerfile` · `compose.yaml` | Contenedor para la VM (se crean en la fase 5) |
+
+## Probarla en el PC (mientras no está en la VM)
+```powershell
+cd C:\Users\ghall\abaco-proyecto\maqueta
+.\.venv\Scripts\python.exe app\app.py
+```
+Abrir http://127.0.0.1:5000 en el navegador. Ctrl+C para pararla.

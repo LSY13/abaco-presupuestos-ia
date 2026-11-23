@@ -1,0 +1,16 @@
+{
+  "_nota": "EJEMPLO: pendiente de confirmar con un fontanero. Precio base = oficial 1.ª fontanero en CYPE (25,52 €/h).",
+  "precio_hora": 25.52,
+  "recargos": {
+    "normal": 0,
+    "tarde": 25,
+    "noche": 50,
+    "festivo": 100
+  },
+  "franjas": {
+    "normal": "Lunes a viernes, 8:00-18:00",
+    "tarde": "Lunes a viernes, 18:00-22:00",
+    "noche": "De 22:00 a 8:00",
+    "festivo": "Sábados, domingos y festivos"
+  }
+}

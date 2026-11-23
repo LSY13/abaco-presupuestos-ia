@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenido %}
+<p class="progreso">Paso {{ n + 1 }} de {{ total }}</p>
+<form method="post" enctype="multipart/form-data">
+  {% if tipo == "fotos" %}
+  <h2>Sube las fotos del trabajo</h2>
+  <p>Hasta {{ max_fotos }} fotos (JPG, PNG o WebP). Que se vea bien la zona afectada.</p>
+  <input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple required>
+  {% elif tipo == "video" %}
+  <h2>Sube el vídeo</h2>
+  <p>Un vídeo de 5 segundos como máximo (MP4, MOV o WebM). El audio no se analiza.</p>
+  <input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" required>
+  {% else %}
+  <h2>Describe el trabajo</h2>
+  <p>Qué falla, dónde está y cualquier dato útil (medidas, marca del termo, desde cuándo pasa…).</p>
+  <textarea name="descripcion" rows="6" required minlength="10"></textarea>
+  {% endif %}
+  <button type="submit">Siguiente</button>
+</form>
+{% endblock %}

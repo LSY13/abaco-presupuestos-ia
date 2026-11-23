@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenido %}
+<form method="post" action="{{ url_for('empezar') }}">
+  <h2>¿Qué información tienes del trabajo?</h2>
+  <label><input type="checkbox" name="fotos" value="1"> Fotos (hasta 4)</label>
+  <label><input type="checkbox" name="video" value="1"> Vídeo corto (5 segundos como máximo, sin audio)</label>
+  <label><input type="checkbox" name="descripcion" value="1" checked> Descripción escrita</label>
+
+  <h2>¿Cuándo se hará el trabajo?</h2>
+  {% for clave, texto in franjas.items() %}
+  <label><input type="radio" name="franja" value="{{ clave }}" {% if loop.first %}checked{% endif %}> {{ texto }}</label>
+  {% endfor %}
+
+  <button type="submit">Empezar</button>
+</form>
+{% endblock %}

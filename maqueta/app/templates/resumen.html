@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Información recogida</h2>
+<table>
+  <tr><th>Fotos</th><td>{{ s.fotos | length }}</td></tr>
+  <tr><th>Vídeo</th><td>{{ "Sí" if s.video else "No" }}</td></tr>
+  <tr><th>Descripción</th><td>{{ s.descripcion or "—" }}</td></tr>
+  <tr><th>Franja horaria</th><td>{{ franja }} (recargo {{ recargo }} %)</td></tr>
+</table>
+<p class="pendiente">Pendiente (fase 2): enviar esta información a la IA y calcular el presupuesto.</p>
+<a href="{{ url_for('inicio') }}">Nueva consulta</a>
+{% endblock %}

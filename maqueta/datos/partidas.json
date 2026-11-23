@@ -1,0 +1,146 @@
+[
+  {
+    "codigo": "ICA010",
+    "descripcion": "Termo eléctrico de 75 l y 2 kW, instalado",
+    "unidad": "ud",
+    "precio": 263.16,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/IC_Calefaccion__climatizacion_y_A/Agua_caliente/Termo_electrico.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI006",
+    "descripcion": "Tubería interior empotrada PE-Xa de 16 mm",
+    "unidad": "m",
+    "precio": 4.46,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/IFI006_Tuberia_para_instalacion_interior__.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI008",
+    "descripcion": "Llave de paso de esfera de 3/8\"",
+    "unidad": "ud",
+    "precio": 9.28,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Llave_de_paso.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI007",
+    "descripcion": "Conjunto de 2 llaves de paso en caja",
+    "unidad": "ud",
+    "precio": 145.69,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Conjunto_de_llaves_de_paso.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFW030",
+    "descripcion": "Grifo de latón de 1/2\"",
+    "unidad": "ud",
+    "precio": 12.73,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Elementos/Grifo.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFW040",
+    "descripcion": "Válvula de retención de 1/2\"",
+    "unidad": "ud",
+    "precio": 13.87,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Elementos/Valvula_de_retencion.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI009",
+    "descripcion": "Colector de plástico con 3 derivaciones",
+    "unidad": "ud",
+    "precio": 18.99,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Colector.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "SGL020",
+    "descripcion": "Grifo monomando de lavabo, gama media",
+    "unidad": "ud",
+    "precio": 106.53,
+    "url": "https://generadordeprecios.info/rehabilitacion/Senalizacion_y_equipamiento/Griferias/Para_lavabos/Griferia_monomando__para_lavabo.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "SGF020",
+    "descripcion": "Grifo monomando de fregadero, gama básica",
+    "unidad": "ud",
+    "precio": 97.75,
+    "url": "https://generadordeprecios.info/rehabilitacion/Senalizacion_y_equipamiento/Griferias/Para_fregaderos/Griferia_monomando_para_fregadero.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI010",
+    "descripcion": "Instalación de agua completa de un aseo (inodoro y lavabo)",
+    "unidad": "ud",
+    "precio": 395.87,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Instalacion_interior_para_aseo.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI011",
+    "descripcion": "Instalación de agua completa de un baño",
+    "unidad": "ud",
+    "precio": 610.18,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/IFI011_Instalacion_interior_para_cuarto_de.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "IFI012",
+    "descripcion": "Instalación de agua completa de una cocina",
+    "unidad": "ud",
+    "precio": 362.23,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Instalacion_interior_para_cocina.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "ISD020",
+    "descripcion": "Desagües de PVC de un aseo, con bote sifónico",
+    "unidad": "ud",
+    "precio": 272.66,
+    "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Evacuacion_de_aguas/Derivaciones_individuales/Red_interior_de_evacuacion_para_aseo.html",
+    "origen": "CYPE (consultado 23 nov 2026)"
+  },
+  {
+    "codigo": "EJ-INO",
+    "descripcion": "Sustitución de inodoro, con retirada del antiguo",
+    "unidad": "ud",
+    "precio": 220.0,
+    "url": null,
+    "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
+  },
+  {
+    "codigo": "EJ-SIF",
+    "descripcion": "Cambio de sifón",
+    "unidad": "ud",
+    "precio": 35.0,
+    "url": null,
+    "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
+  },
+  {
+    "codigo": "EJ-DES",
+    "descripcion": "Desatasco de tubería o desagüe",
+    "unidad": "ud",
+    "precio": 80.0,
+    "url": null,
+    "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
+  },
+  {
+    "codigo": "EJ-FUG",
+    "descripcion": "Reparación de fuga localizada",
+    "unidad": "ud",
+    "precio": 60.0,
+    "url": null,
+    "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
+  },
+  {
+    "codigo": "EJ-DSP",
+    "descripcion": "Desplazamiento",
+    "unidad": "ud",
+    "precio": 25.0,
+    "url": null,
+    "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
+  }
+]
