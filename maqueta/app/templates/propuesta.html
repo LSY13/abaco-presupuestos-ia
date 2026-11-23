@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Propuesta de la IA</h2>
+<p><strong>Diagnóstico:</strong> {{ p.diagnostico }}</p>
+<p><strong>Confianza:</strong> {{ p.confianza }}</p>
+
+<table>
+  <tr><th>Partida</th><th>Cantidad</th><th>Motivo</th></tr>
+  {% for l in lineas %}
+  <tr><td>{{ l.codigo }} · {{ l.descripcion }}</td><td>{{ l.cantidad }} {{ l.unidad }}</td><td>{{ l.motivo }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">La IA no ha propuesto partidas del catálogo.</td></tr>
+  {% endfor %}
+</table>
+
+<p><strong>Mano de obra:</strong> entre {{ p.horas_min }} y {{ p.horas_max }} horas.</p>
+{% if p.dudas %}
+<h3>A comprobar en persona</h3>
+<ul>{% for d in p.dudas %}<li>{{ d }}</li>{% endfor %}</ul>
+{% endif %}
+
+<p class="pendiente">Pendiente (fases 3 y 4): calcular el rango de precio con la tarifa y generar el PDF.</p>
+<p class="nota">Tiempo desde el inicio de la consulta: {{ "%.1f" | format(minutos) }} min · modelo {{ p.modelo }}</p>
+<a href="{{ url_for('inicio') }}">Nueva consulta</a>
+{% endblock %}

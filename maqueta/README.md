@@ -23,8 +23,15 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | Estructura del proyecto | Funciona |
 | Recorrido de la web (preguntar qué hay, pedirlo paso a paso, resumen) y aviso de IA | Funciona (4 pruebas) |
 | Datos: 13 partidas de CYPE + 5 de ejemplo; tarifa de ejemplo | Funciona · el ejemplo está pendiente de confirmar con un fontanero |
-| Duración máxima del vídeo (5 s) | Pendiente (fase 2) |
-| IA, cálculo, PDF, despliegue | Pendiente |
+| Duración máxima del vídeo (5 s), leída del archivo MP4/MOV | Funciona |
+| Propuesta de la IA (Gemini, plan gratuito): diagnóstico, partidas del catálogo, horas extra, dudas y confianza | Funciona (prueba real: 3-17 s) |
+| Cálculo del rango de precio, PDF, despliegue | Pendiente |
+
+## Límites conocidos
+- El plan gratuito de Gemini a veces responde 503 (mucha demanda) o 504 (tiempo agotado). La web prueba otro modelo
+  gratuito (`GEMINI_MODELOS` en `.env`) y, si todos fallan, pide reintentar en un minuto.
+- En el plan gratuito Google puede usar lo enviado para mejorar sus productos: solo datos de ejemplo.
+- El vídeo solo se admite en MP4 o MOV (formatos de los móviles), porque su duración se lee del propio archivo.
 
 ## Estructura
 | Ruta | Qué es |

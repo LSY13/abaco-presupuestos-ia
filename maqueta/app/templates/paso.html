@@ -8,8 +8,8 @@
   <input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple required>
   {% elif tipo == "video" %}
   <h2>Sube el vídeo</h2>
-  <p>Un vídeo de 5 segundos como máximo (MP4, MOV o WebM). El audio no se analiza.</p>
-  <input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" required>
+  <p>Un vídeo de 5 segundos como máximo (MP4 o MOV, como los que graba el móvil). El audio no se analiza.</p>
+  <input type="file" name="video" accept="video/mp4,video/quicktime" required>
   {% else %}
   <h2>Describe el trabajo</h2>
   <p>Qué falla, dónde está y cualquier dato útil (medidas, marca del termo, desde cuándo pasa…).</p>

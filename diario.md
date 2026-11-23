@@ -7,3 +7,4 @@ Registro de lo que hago cada día: decisiones, fuentes consultadas, pruebas y bl
 | 19 nov 2026 | Elección de la idea | Elegida C (presupuestos para oficios); descartadas A y B con su motivo | Paso 2: "qué mejora aportaría" en cada idea |
 | 23 nov 2026 | Repaso y cierre de la investigación | Dossier completo salvo evidencia de un profesional (pendiente) y nota de autoría (al final) | Fase 2: desarrollo |
 | 23 nov 2026 | Fase 1 · esqueleto de la web | Recorrido funcional: preguntar qué información hay, pedirla paso a paso, resumen; aviso de IA; datos de ejemplo | Fase 2: conexión con Gemini |
+| 23 nov 2026 | Fase 2 · conexión con Gemini | Propuesta de la IA funcionando (plan gratuito, modelos de reserva por saturación); límite de vídeo de 5 s; mano de obra sin duplicar | Fase 3: cálculo del rango con la tarifa |

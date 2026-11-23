@@ -7,6 +7,9 @@
   <tr><th>Descripción</th><td>{{ s.descripcion or "—" }}</td></tr>
   <tr><th>Franja horaria</th><td>{{ franja }} (recargo {{ recargo }} %)</td></tr>
 </table>
-<p class="pendiente">Pendiente (fase 2): enviar esta información a la IA y calcular el presupuesto.</p>
+<form method="post" action="{{ url_for('analizar') }}">
+  <button type="submit">Analizar con IA</button>
+  <p class="nota">Puede tardar hasta un minuto, sobre todo con vídeo.</p>
+</form>
 <a href="{{ url_for('inicio') }}">Nueva consulta</a>
 {% endblock %}
