@@ -1,4 +1,5 @@
-"""Maqueta de presupuestos con IA para fontanería · fases 1-3: recorrido, propuesta de la IA y cálculo del precio."""
+"""Maqueta de presupuestos con IA para fontanería · fases 1-4: recorrido, propuesta de la IA, precio y PDF."""
+import io
 import json
 import os
 import time
@@ -6,12 +7,13 @@ import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, redirect, render_template, request, send_file, session, url_for
 
 BASE = Path(__file__).resolve().parent
 load_dotenv(BASE.parent / ".env")
 import calculo  # noqa: E402
 import ia  # noqa: E402  (después de cargar .env, que fija GEMINI_MODELOS)
+import pdf  # noqa: E402
 
 DATOS = Path(os.environ.get("CARPETA_DATOS", BASE.parent / "datos"))
 SUBIDAS = Path(os.environ.get("CARPETA_SUBIDAS", BASE.parent / "subidas"))
@@ -143,17 +145,43 @@ def analizar():
     return redirect(url_for("propuesta"))
 
 
-@app.get("/propuesta")
-def propuesta():
+def presupuesto_actual():
+    """Propuesta de la IA y precio calculado de la consulta en curso, o None si aún no hay propuesta."""
     if "consulta" not in session or not (carpeta_consulta() / "propuesta.json").exists():
-        return redirect(url_for("inicio"))
+        return None
     datos = json.loads((carpeta_consulta() / "propuesta.json").read_text(encoding="utf-8"))
     t = tarifa()
     precio = calculo.calcular(datos, partidas(), t, session["franja"])
     for linea, p in zip(precio["lineas"], datos["partidas"]):
         linea["motivo"] = p["motivo"]
+    return datos, precio, t
+
+
+def numero_presupuesto():
+    return f"P-{time.strftime('%Y%m%d', time.localtime(session['inicio']))}-{session['consulta'][:6].upper()}"
+
+
+@app.get("/propuesta")
+def propuesta():
+    actual = presupuesto_actual()
+    if not actual:
+        return redirect(url_for("inicio"))
+    datos, precio, t = actual
     minutos = (time.time() - session["inicio"]) / 60
-    return render_template("propuesta.html", p=datos, c=precio, franja=t["franjas"][session["franja"]], minutos=minutos)
+    return render_template("propuesta.html", p=datos, c=precio, franja=t["franjas"][session["franja"]],
+                           minutos=minutos, numero=numero_presupuesto(), validez=t["validez_dias"])
+
+
+@app.get("/presupuesto.pdf")
+def presupuesto_pdf():
+    actual = presupuesto_actual()
+    if not actual:
+        return redirect(url_for("inicio"))
+    datos, precio, t = actual
+    numero = numero_presupuesto()
+    contenido = pdf.generar(numero, t["empresa"], t["validez_dias"], datos, precio, t["franjas"][session["franja"]])
+    return send_file(io.BytesIO(contenido), mimetype="application/pdf", as_attachment=True,
+                     download_name=f"presupuesto-{numero}.pdf")
 
 
 @app.route("/tarifa", methods=["GET", "POST"])
@@ -166,13 +194,18 @@ def mi_tarifa():
             nuevos_recargos = {f: numero(request.form[f"recargo_{f}"]) for f in t["recargos"]}
             nuevos = [(numero(request.form[f"precio_{p['codigo']}"]), numero(request.form[f"mo_{p['codigo']}"]))
                       for p in catalogo]
+            validez = int(request.form["validez_dias"])
+            empresa = {k: request.form[f"empresa_{k}"].strip()[:80] for k in t["empresa"]}
         except (KeyError, ValueError):
-            error = "Revisa los números: deben ser 0 o más."
+            error = "Revisa los números: deben ser 0 o más (la validez, en días enteros)."
         else:
             if any(mo > pr for pr, mo in nuevos):
                 error = "La mano de obra de una partida no puede ser mayor que su precio."
+            elif validez < 1 or not all(empresa.values()):
+                error = "Rellena todos los datos de la empresa; la validez debe ser de 1 día o más."
         if not error:
             t["precio_hora"], t["recargos"] = nueva_hora, nuevos_recargos
+            t["validez_dias"], t["empresa"] = validez, empresa
             for p, (pr, mo) in zip(catalogo, nuevos):
                 if (p["precio"], p["mano_obra"]) != (pr, mo):
                     p["precio"], p["mano_obra"], p["origen"] = pr, mo, "Precio propio del autónomo"

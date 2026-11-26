@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h2>Presupuesto</h2>
+<h2>Presupuesto {{ numero }}</h2>
+<p class="nota">Válido durante {{ validez }} días.</p>
 <p><strong>Diagnóstico:</strong> {{ p.diagnostico }}</p>
 <p><strong>Confianza de la IA:</strong> {{ p.confianza }} · <strong>Franja:</strong> {{ franja }}
   (recargo {{ c.recargo }} % sobre la mano de obra)</p>
@@ -36,7 +37,7 @@
 {% endif %}
 
 <p class="aviso-pie">Presupuesto generado con ayuda de IA y revisado por el profesional.</p>
-<p class="pendiente">Pendiente (fase 4): descargar en PDF.</p>
+<p><a class="boton" href="{{ url_for('presupuesto_pdf') }}">Descargar PDF</a></p>
 <p class="nota">Tiempo desde el inicio de la consulta: {{ "%.1f" | format(minutos) }} min · modelo {{ p.modelo }}</p>
 <a href="{{ url_for('inicio') }}">Nueva consulta</a>
 {% endblock %}

@@ -3,6 +3,13 @@
 <h2>Mi tarifa</h2>
 {% if guardado %}<p class="ok">Tarifa guardada. Se aplicará en los próximos presupuestos.</p>{% endif %}
 <form method="post">
+  <h3>Datos que aparecen en el PDF</h3>
+  <label>Nombre o empresa <input name="empresa_nombre" value="{{ t.empresa.nombre }}" maxlength="80" required></label>
+  <label>NIF <input name="empresa_nif" value="{{ t.empresa.nif }}" maxlength="80" required></label>
+  <label>Teléfono <input name="empresa_telefono" value="{{ t.empresa.telefono }}" maxlength="80" required></label>
+  <label>Correo <input name="empresa_email" value="{{ t.empresa.email }}" maxlength="80" required></label>
+  <label>Validez del presupuesto (días) <input name="validez_dias" value="{{ t.validez_dias }}" inputmode="numeric" required></label>
+
   <h3>Mano de obra</h3>
   <label>Precio de la hora (€) <input name="precio_hora" value="{{ t.precio_hora }}" inputmode="decimal" required></label>
   {% for clave, texto in t.franjas.items() %}

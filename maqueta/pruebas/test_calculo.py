@@ -52,7 +52,9 @@ def cliente_con_datos(tmp_path, monkeypatch):
 
 def formulario(copia, **cambios):
     t = json.loads((copia / "tarifa.json").read_text(encoding="utf-8"))
-    datos = {"precio_hora": t["precio_hora"], **{f"recargo_{f}": v for f, v in t["recargos"].items()}}
+    datos = {"precio_hora": t["precio_hora"], "validez_dias": t["validez_dias"],
+             **{f"recargo_{f}": v for f, v in t["recargos"].items()},
+             **{f"empresa_{k}": v for k, v in t["empresa"].items()}}
     for p in json.loads((copia / "partidas.json").read_text(encoding="utf-8")):
         datos[f"precio_{p['codigo']}"], datos[f"mo_{p['codigo']}"] = p["precio"], p["mano_obra"]
     datos.update(cambios)
@@ -76,3 +78,12 @@ def test_tarifa_rechaza_valores_malos(cliente_con_datos):
     r = cliente.post("/tarifa", data=formulario(copia, mo_ICA010="999"))
     assert r.status_code == 400 and "no puede ser mayor" in r.get_data(as_text=True)
     assert (copia / "tarifa.json").read_text(encoding="utf-8") == antes
+
+
+def test_tarifa_guarda_empresa_y_validez(cliente_con_datos):
+    cliente, copia = cliente_con_datos
+    cliente.post("/tarifa", data=formulario(copia, empresa_nombre="Fontanería Pérez", validez_dias="21"))
+    t = json.loads((copia / "tarifa.json").read_text(encoding="utf-8"))
+    assert t["empresa"]["nombre"] == "Fontanería Pérez" and t["validez_dias"] == 21
+    assert cliente.post("/tarifa", data=formulario(copia, validez_dias="0")).status_code == 400
+    assert cliente.post("/tarifa", data=formulario(copia, empresa_nif="  ")).status_code == 400

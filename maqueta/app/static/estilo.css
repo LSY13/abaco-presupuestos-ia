@@ -21,4 +21,5 @@ nav a { text-decoration: underline; }
 .ok { background: #eaf4dd; border-left: 4px solid #5d7b2f; padding: 10px; }
 .aviso-pie { font-style: italic; color: #555; }
 table + table { margin-top: 12px; }
+.boton { display: inline-block; padding: 10px 20px; border-radius: 6px; background: var(--azul); color: #fff; text-decoration: none; }
 footer { text-align: center; font-size: .8rem; color: #666; padding: 24px 16px; }

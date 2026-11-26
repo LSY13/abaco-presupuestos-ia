@@ -26,8 +26,9 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | Duración máxima del vídeo (5 s), leída del archivo MP4/MOV | Funciona |
 | Propuesta de la IA (Gemini, plan gratuito): diagnóstico, partidas del catálogo, horas extra, dudas y confianza | Funciona (prueba real: 3-17 s) |
 | Cálculo del rango (mín./máx.) con la tarifa: recargo por franja sobre toda la mano de obra, sin IVA y con IVA (21 %) | Funciona (12 pruebas) |
-| Página «Mi tarifa»: precio de la hora, recargos y precio / mano de obra de cada partida | Funciona |
-| PDF, despliegue | Pendiente |
+| Página «Mi tarifa»: datos de la empresa, validez, precio de la hora, recargos y precio / mano de obra de cada partida | Funciona |
+| Presupuesto en PDF: datos de la empresa (ejemplo, editables), número, fecha, validez (14 días), partidas, rango con y sin IVA, aviso de IA | Funciona (13 pruebas) |
+| Despliegue en la VM | Pendiente |
 
 ## Cómo se calcula el precio
 - La IA elige las partidas del catálogo, sus cantidades y las horas extra (mínimo y máximo); **no calcula precios**.
@@ -47,7 +48,7 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | `app/` | Código de la web (Flask) |
 | `app/templates/` · `app/static/` | Páginas HTML y estilos |
 | `datos/partidas.json` | Partidas de fontanería (de CYPE), con precios editables |
-| `datos/tarifa.json` | Tarifa del autónomo: precio de la hora, recargos por franja e IVA |
+| `datos/tarifa.json` | Tarifa del autónomo: datos de la empresa (ficticios), validez, precio de la hora, recargos e IVA |
 | `datos/casos.json` | Casos de ejemplo con su precio real, para la prueba del ±10 % |
 | `pruebas/` | Pruebas automáticas (`python -m pytest pruebas`) |
 | `requirements.txt` | Librerías de Python |
