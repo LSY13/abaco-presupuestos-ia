@@ -3,4 +3,4 @@ flask>=3.1
 google-genai>=1.0
 fpdf2>=2.8
 python-dotenv>=1.0
-pytest>=8  # solo para las pruebas
+gunicorn>=23  # servidor para la VM

@@ -1,0 +1,5 @@
+.venv/
+.env
+subidas/
+pruebas/
+**/__pycache__/

@@ -1,0 +1,20 @@
+# Arrancar siempre con nombre de proyecto: sudo docker compose -p presupuestos up -d --build
+# Los valores ${...} y la clave de Gemini salen del archivo .env de esta carpeta (copia de .env.example).
+services:
+  web:
+    build: .
+    image: abaco-presupuestos:${TAG:?falta TAG en .env}
+    env_file: .env
+    environment:
+      # Obligatoria con varios procesos: todos deben firmar la sesión con la misma clave
+      SECRET_KEY: ${SECRET_KEY:?falta SECRET_KEY en .env}
+    ports:
+      # Solo en 127.0.0.1 de la VM: se llega a través de Nginx, nunca directamente desde fuera
+      - "127.0.0.1:${PUERTO:?falta PUERTO en .env}:8080"
+    volumes:
+      - datos:/app/datos
+      - subidas:/app/subidas
+    restart: unless-stopped
+volumes:
+  datos:
+  subidas:

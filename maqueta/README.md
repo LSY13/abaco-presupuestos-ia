@@ -53,7 +53,9 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | `pruebas/` | Pruebas automáticas (`python -m pytest pruebas`) |
 | `requirements.txt` | Librerías de Python |
 | `.env.example` | Plantilla de configuración (la real, `.env`, no se sube) |
-| `Dockerfile` · `compose.yaml` | Contenedor para la VM (se crean en la fase 5) |
+| `Dockerfile` · `compose.yaml` · `.dockerignore` | Contenedor para la VM |
+| `requirements-dev.txt` | Librerías extra para las pruebas |
+| `../nginx/presupuestos.abaco.test` | Bloque de Nginx del sitio |
 
 ## Probarla en el PC (mientras no está en la VM)
 ```powershell
