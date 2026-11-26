@@ -1,4 +1,4 @@
-"""Maqueta de presupuestos con IA para fontanería · fases 1-2: recorrido de la web y propuesta de la IA."""
+"""Maqueta de presupuestos con IA para fontanería · fases 1-3: recorrido, propuesta de la IA y cálculo del precio."""
 import json
 import os
 import time
@@ -10,9 +10,10 @@ from flask import Flask, redirect, render_template, request, session, url_for
 
 BASE = Path(__file__).resolve().parent
 load_dotenv(BASE.parent / ".env")
+import calculo  # noqa: E402
 import ia  # noqa: E402  (después de cargar .env, que fija GEMINI_MODELOS)
 
-DATOS = BASE.parent / "datos"
+DATOS = Path(os.environ.get("CARPETA_DATOS", BASE.parent / "datos"))
 SUBIDAS = Path(os.environ.get("CARPETA_SUBIDAS", BASE.parent / "subidas"))
 
 MAX_FOTOS = 4
@@ -34,6 +35,10 @@ def tarifa():
 
 def partidas():
     return json.loads((DATOS / "partidas.json").read_text(encoding="utf-8"))
+
+
+def guardar_json(nombre, datos):
+    (DATOS / nombre).write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def carpeta_consulta():
@@ -143,10 +148,45 @@ def propuesta():
     if "consulta" not in session or not (carpeta_consulta() / "propuesta.json").exists():
         return redirect(url_for("inicio"))
     datos = json.loads((carpeta_consulta() / "propuesta.json").read_text(encoding="utf-8"))
-    catalogo = {p["codigo"]: p for p in partidas()}
-    lineas = [dict(p, **catalogo[p["codigo"]]) for p in datos["partidas"]]
+    t = tarifa()
+    precio = calculo.calcular(datos, partidas(), t, session["franja"])
+    for linea, p in zip(precio["lineas"], datos["partidas"]):
+        linea["motivo"] = p["motivo"]
     minutos = (time.time() - session["inicio"]) / 60
-    return render_template("propuesta.html", p=datos, lineas=lineas, minutos=minutos)
+    return render_template("propuesta.html", p=datos, c=precio, franja=t["franjas"][session["franja"]], minutos=minutos)
+
+
+@app.route("/tarifa", methods=["GET", "POST"])
+def mi_tarifa():
+    t, catalogo = tarifa(), partidas()
+    error = None
+    if request.method == "POST":
+        try:
+            nueva_hora = numero(request.form["precio_hora"])
+            nuevos_recargos = {f: numero(request.form[f"recargo_{f}"]) for f in t["recargos"]}
+            nuevos = [(numero(request.form[f"precio_{p['codigo']}"]), numero(request.form[f"mo_{p['codigo']}"]))
+                      for p in catalogo]
+        except (KeyError, ValueError):
+            error = "Revisa los números: deben ser 0 o más."
+        else:
+            if any(mo > pr for pr, mo in nuevos):
+                error = "La mano de obra de una partida no puede ser mayor que su precio."
+        if not error:
+            t["precio_hora"], t["recargos"] = nueva_hora, nuevos_recargos
+            for p, (pr, mo) in zip(catalogo, nuevos):
+                if (p["precio"], p["mano_obra"]) != (pr, mo):
+                    p["precio"], p["mano_obra"], p["origen"] = pr, mo, "Precio propio del autónomo"
+            guardar_json("tarifa.json", t)
+            guardar_json("partidas.json", catalogo)
+            return render_template("tarifa.html", t=t, catalogo=catalogo, guardado=True)
+    return render_template("tarifa.html", t=t, catalogo=catalogo, error=error), (400 if error else 200)
+
+
+def numero(texto):
+    valor = float(texto.replace(",", "."))
+    if valor < 0:
+        raise ValueError("negativo")
+    return round(valor, 2)
 
 
 @app.errorhandler(413)
@@ -156,4 +196,5 @@ def demasiado_grande(_):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=int(os.environ.get("PUERTO", 5000)), debug=True)
+    # Solo para probar en el PC; en la VM la arranca Gunicorn y PUERTO es el puerto publicado por Docker
+    app.run(host="127.0.0.1", port=5000, debug=True)

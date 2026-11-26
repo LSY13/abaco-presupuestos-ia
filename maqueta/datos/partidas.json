@@ -4,6 +4,7 @@
     "descripcion": "Termo eléctrico de 75 l y 2 kW, instalado",
     "unidad": "ud",
     "precio": 263.16,
+    "mano_obra": 33.81,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/IC_Calefaccion__climatizacion_y_A/Agua_caliente/Termo_electrico.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -12,6 +13,7 @@
     "descripcion": "Tubería interior empotrada PE-Xa de 16 mm",
     "unidad": "m",
     "precio": 4.46,
+    "mano_obra": 1.57,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/IFI006_Tuberia_para_instalacion_interior__.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -20,6 +22,7 @@
     "descripcion": "Llave de paso de esfera de 3/8\"",
     "unidad": "ud",
     "precio": 9.28,
+    "mano_obra": 3.53,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Llave_de_paso.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -28,6 +31,7 @@
     "descripcion": "Conjunto de 2 llaves de paso en caja",
     "unidad": "ud",
     "precio": 145.69,
+    "mano_obra": 17.13,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Conjunto_de_llaves_de_paso.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -36,6 +40,7 @@
     "descripcion": "Grifo de latón de 1/2\"",
     "unidad": "ud",
     "precio": 12.73,
+    "mano_obra": 5.25,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Elementos/Grifo.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -44,6 +49,7 @@
     "descripcion": "Válvula de retención de 1/2\"",
     "unidad": "ud",
     "precio": 13.87,
+    "mano_obra": 7.9,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Elementos/Valvula_de_retencion.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -52,6 +58,7 @@
     "descripcion": "Colector de plástico con 3 derivaciones",
     "unidad": "ud",
     "precio": 18.99,
+    "mano_obra": 5.25,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Colector.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -60,6 +67,7 @@
     "descripcion": "Grifo monomando de lavabo, gama media",
     "unidad": "ud",
     "precio": 106.53,
+    "mano_obra": 10.99,
     "url": "https://generadordeprecios.info/rehabilitacion/Senalizacion_y_equipamiento/Griferias/Para_lavabos/Griferia_monomando__para_lavabo.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -68,6 +76,7 @@
     "descripcion": "Grifo monomando de fregadero, gama básica",
     "unidad": "ud",
     "precio": 97.75,
+    "mano_obra": 14.44,
     "url": "https://generadordeprecios.info/rehabilitacion/Senalizacion_y_equipamiento/Griferias/Para_fregaderos/Griferia_monomando_para_fregadero.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -76,6 +85,7 @@
     "descripcion": "Instalación de agua completa de un aseo (inodoro y lavabo)",
     "unidad": "ud",
     "precio": 395.87,
+    "mano_obra": 237.21,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Instalacion_interior_para_aseo.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -84,6 +94,7 @@
     "descripcion": "Instalación de agua completa de un baño",
     "unidad": "ud",
     "precio": 610.18,
+    "mano_obra": 368.64,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/IFI011_Instalacion_interior_para_cuarto_de.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -92,6 +103,7 @@
     "descripcion": "Instalación de agua completa de una cocina",
     "unidad": "ud",
     "precio": 362.23,
+    "mano_obra": 196.14,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Fontaneria/Instalacion_interior/Instalacion_interior_para_cocina.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -100,6 +112,7 @@
     "descripcion": "Desagües de PVC de un aseo, con bote sifónico",
     "unidad": "ud",
     "precio": 272.66,
+    "mano_obra": 208.45,
     "url": "https://generadordeprecios.info/rehabilitacion/Instalaciones/Evacuacion_de_aguas/Derivaciones_individuales/Red_interior_de_evacuacion_para_aseo.html",
     "origen": "CYPE (consultado 23 nov 2026)"
   },
@@ -108,6 +121,7 @@
     "descripcion": "Sustitución de inodoro, con retirada del antiguo",
     "unidad": "ud",
     "precio": 220.0,
+    "mano_obra": 90.0,
     "url": null,
     "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
   },
@@ -116,6 +130,7 @@
     "descripcion": "Cambio de sifón",
     "unidad": "ud",
     "precio": 35.0,
+    "mano_obra": 20.0,
     "url": null,
     "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
   },
@@ -124,6 +139,7 @@
     "descripcion": "Desatasco de tubería o desagüe",
     "unidad": "ud",
     "precio": 80.0,
+    "mano_obra": 80.0,
     "url": null,
     "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
   },
@@ -132,6 +148,7 @@
     "descripcion": "Reparación de fuga localizada",
     "unidad": "ud",
     "precio": 60.0,
+    "mano_obra": 45.0,
     "url": null,
     "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
   },
@@ -140,6 +157,7 @@
     "descripcion": "Desplazamiento",
     "unidad": "ud",
     "precio": 25.0,
+    "mano_obra": 25.0,
     "url": null,
     "origen": "EJEMPLO: pendiente de confirmar con un fontanero"
   }

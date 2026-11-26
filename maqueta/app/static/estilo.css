@@ -14,4 +14,11 @@ th { text-align: left; padding-right: 12px; vertical-align: top; }
 .pendiente { color: #8a6d00; }
 .progreso, .nota { color: #555; font-size: .9rem; }
 td, th { padding: 4px 8px 4px 0; }
+header a { color: #fff; text-decoration: none; }
+nav { margin: 4px 0 8px; font-size: .9rem; }
+nav a { text-decoration: underline; }
+.totales { margin-top: 12px; }
+.ok { background: #eaf4dd; border-left: 4px solid #5d7b2f; padding: 10px; }
+.aviso-pie { font-style: italic; color: #555; }
+table + table { margin-top: 12px; }
 footer { text-align: center; font-size: .8rem; color: #666; padding: 24px 16px; }

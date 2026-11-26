@@ -12,5 +12,6 @@
     "tarde": "Lunes a viernes, 18:00-22:00",
     "noche": "De 22:00 a 8:00",
     "festivo": "Sábados, domingos y festivos"
-  }
+  },
+  "iva": 21
 }

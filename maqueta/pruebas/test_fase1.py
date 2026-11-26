@@ -82,6 +82,7 @@ def test_analizar_muestra_propuesta(cliente, monkeypatch):
     assert r.headers["Location"].endswith("/propuesta")
     html = cliente.get("/propuesta").get_data(as_text=True)
     assert "Termo con fuga" in html and "Termo eléctrico de 75 l" in html and "Comprobar la presión" in html
+    assert "364.74 €" in html and "395.62 €" in html  # total con IVA mínimo y máximo (franja normal)
 
 
 def test_fallo_de_la_ia_se_explica(cliente, monkeypatch):
