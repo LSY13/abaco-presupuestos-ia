@@ -57,6 +57,22 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | `requirements-dev.txt` | Librerías extra para las pruebas |
 | `../nginx/presupuestos.abaco.test` | Bloque de Nginx del sitio |
 
+## Desplegar en la VM (Docker + Gunicorn + Nginx)
+Proyecto `presupuestos`, contenedor en `127.0.0.1:3021` de la VM, Nginx delante con el nombre
+`presupuestos.abaco.test` (bloque en `nginx/presupuestos.abaco.test`). Datos y archivos subidos en volúmenes
+(`presupuestos_datos`, `presupuestos_subidas`).
+1. En la carpeta `maqueta/` de la VM, crear `.env` a partir de `.env.example` con la clave de Gemini, `TAG`,
+   `PUERTO` y `SECRET_KEY` (`openssl rand -hex 32`); `chmod 600 .env`.
+2. `sudo docker compose -p presupuestos config --quiet` y `sudo docker compose -p presupuestos up -d --build`.
+3. Copiar el bloque de Nginx a `sites-available`, enlazarlo en `sites-enabled`, `sudo nginx -t` y `reload`.
+4. En el PC, añadir `192.168.56.102  presupuestos.abaco.test` al archivo `hosts` y abrir http://presupuestos.abaco.test.
+
+## Pruebas automáticas
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest pruebas
+```
+
 ## Probarla en el PC (mientras no está en la VM)
 ```powershell
 cd C:\Users\ghall\abaco-proyecto\maqueta
