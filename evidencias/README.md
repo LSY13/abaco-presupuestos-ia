@@ -1,0 +1,15 @@
+# Evidencias
+
+Capturas del desarrollo. Ninguna muestra claves ni datos reales de clientes.
+
+| Captura | Qué demuestra |
+|---|---|
+| [fase1-servidor-de-desarrollo-flask](fase1-servidor-de-desarrollo-flask.png) | La web arranca en el PC con el servidor de desarrollo de Flask (aviso: no apto para producción; en la VM se usa Gunicorn) |
+| 01 · snapshot `pre-presupuestos` | Punto de vuelta de la VM antes del despliegue *(captura pendiente)* |
+| [02](02-env-en-la-vm-solo-nombres.png) | `.env` en la VM con `GEMINI_API_KEY`, `PUERTO`, `TAG` y `SECRET_KEY`: se muestran solo los nombres |
+| [03](03-compose-up-recursos-creados.png) | `docker compose -p presupuestos up -d --build`: imagen, red, dos volúmenes y contenedor creados |
+| [04](04-ps-curl-200-volumenes.png) | Contenedor `Up` solo en `127.0.0.1:3021`, responde 200 y existen los volúmenes de datos y subidas |
+| [05](05-copia-nginx-huellas-vm-y-pc.png) | Copia de `/etc/nginx` antes del cambio, con la misma huella SHA-256 en la VM y en el PC |
+| [06](06-nginx-t-reload-200.png) | `nginx -t` correcto, `reload` y 200 por nombre a través de Nginx |
+| [07a](07a-comprobar-sitio-presupuestos-3021-dev.png) · [07b](07b-comprobar-sitio-pruebas-ensayo.png) | Desde el PC: presupuestos OK, el 3021 sin respuesta desde fuera, y DEV, PRUEBAS y ENSAYO sin cambios |
+| [08](08-presupuesto-desde-la-vm.png) | Presupuesto completo desde la VM (franja de noche, +50 % sobre la mano de obra) en 0,5 minutos |

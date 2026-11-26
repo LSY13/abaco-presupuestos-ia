@@ -28,7 +28,8 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 | Cálculo del rango (mín./máx.) con la tarifa: recargo por franja sobre toda la mano de obra, sin IVA y con IVA (21 %) | Funciona (12 pruebas) |
 | Página «Mi tarifa»: datos de la empresa, validez, precio de la hora, recargos y precio / mano de obra de cada partida | Funciona |
 | Presupuesto en PDF: datos de la empresa (ejemplo, editables), número, fecha, validez (14 días), partidas, rango con y sin IVA, aviso de IA | Funciona (13 pruebas) |
-| Despliegue en la VM | Pendiente |
+| Despliegue en la VM: Docker + Gunicorn en 127.0.0.1:3021, Nginx con `presupuestos.abaco.test`, volúmenes de datos y subidas | Funciona (26 nov; evidencias 02-08) |
+| Pruebas con casos de ejemplo (< 15 min y ±10 %) | Pendiente (fase 6) |
 
 ## Cómo se calcula el precio
 - La IA elige las partidas del catálogo, sus cantidades y las horas extra (mínimo y máximo); **no calcula precios**.
@@ -40,6 +41,8 @@ con un rango de precio mínimo-máximo, en pantalla y en PDF, calculado con su p
 - El plan gratuito de Gemini a veces responde 503 (mucha demanda) o 504 (tiempo agotado). La web prueba otro modelo
   gratuito (`GEMINI_MODELOS` en `.env`) y, si todos fallan, pide reintentar en un minuto.
 - En el plan gratuito Google puede usar lo enviado para mejorar sus productos: solo datos de ejemplo.
+- La web va por HTTP sin cifrar ("No es seguro" en el navegador); la versión comercial necesitaría HTTPS.
+- Las fotos y el vídeo solo sirven de entrada para la IA: no aparecen en el presupuesto ni en el PDF.
 - El vídeo solo se admite en MP4 o MOV (formatos de los móviles), porque su duración se lee del propio archivo.
 
 ## Estructura
