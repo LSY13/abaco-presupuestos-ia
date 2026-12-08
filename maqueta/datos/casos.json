@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "C1",
+    "descripcion": "Termo eléctrico de 75 litros de unos 12 años que gotea por la parte de abajo. El cliente quiere cambiarlo por uno igual. Está en la cocina, colgado en la pared, con llave de paso al lado.",
+    "franja": "normal",
+    "precio_real": 430,
+    "origen": "FUENTE PÚBLICA, no real: 'Instalar o cambiar termo eléctrico', precio medio orientativo ~430 € todo incluido (appfreeday.es/blog/cuanto-cuesta-un-fontanero, actualizado 10 nov 2026, consultado 8 dic 2026). La página no dice si lleva IVA; se compara sin IVA."
+  },
+  {
+    "id": "C2",
+    "descripcion": "El inodoro del baño está atascado: al tirar de la cadena el agua sube y tarda mucho en bajar. Ya se ha probado con un desatascador de ventosa sin resultado.",
+    "franja": "normal",
+    "precio_real": 100,
+    "origen": "FUENTE PÚBLICA, no real: 'Desatascar un fregadero, lavabo o WC', precio medio orientativo ~100 € (appfreeday.es/blog/cuanto-cuesta-un-fontanero, actualizado 10 nov 2026, consultado 8 dic 2026). La página no dice si lleva IVA; se compara sin IVA."
+  },
+  {
+    "id": "C3",
+    "descripcion": "Fuga de agua en la tubería que va al lavabo, debajo del mueble: gotea en la unión y el mueble está húmedo. Se ve la tubería y la unión, no está empotrada.",
+    "franja": "normal",
+    "precio_real": 125,
+    "origen": "FUENTE PÚBLICA, no real: 'Reparar una fuga de agua', precio medio orientativo 100-150 € (se toma 125 €) (appfreeday.es/blog/cuanto-cuesta-un-fontanero, actualizado 10 nov 2026, consultado 8 dic 2026). La página no dice si lleva IVA; se compara sin IVA."
+  }
+]
