@@ -48,25 +48,27 @@ casos de prueba son de ejemplo, aunque realistas, porque usan precios de mercado
 
 
 ## 4. Decisiones técnicas y por qué
-✍️
+Decidí utilizar Gemini porque su plan gratuito ya acepta el análisis de fotos, vídeos y texto, y Claude Sonnet para la
+versión final porque sus condiciones comerciales dicen que no usa los datos de los clientes para entrenar sus modelos;
+si no, seguiría con Gemini.
 
-<!-- Datos a cubrir (una línea de "qué" y otra de "por qué" en cada una):
-- Python + Flask: sencillo, fácil de explicar y de modificar.
-- Gemini (plan gratuito) en la maqueta: acepta imágenes, vídeo y texto y es gratis (la guía pide maqueta gratuita).
-  Modelos gemini-3.5-flash-lite y, de reserva, gemini-3.5-flash, porque el plan gratuito a veces da 503/504.
-- En la versión comercial, Claude Sonnet 5.5: sus condiciones comerciales dicen que no entrena con datos de clientes
-  (si no, Gemini de pago). Claude no acepta vídeo: se enviarían fotogramas.
-- La IA solo elige partidas, cantidades y horas; el precio lo calcula el código → el importe no depende de que la IA
-  sume bien y siempre usa la tarifa del autónomo.
-- Cada partida separa material y mano de obra → el recargo de horario se aplica solo a la mano de obra y no se cobra
-  dos veces (error detectado: la IA sumaba horas que ya iban dentro de las partidas).
-- Partidas del generador de precios de CYPE (gratis, con registro) + tarifa editable por cada autónomo.
-- PDF con fpdf2 (Python puro, sin instalar nada más en el contenedor).
-- Docker + Gunicorn + Nginx en la VM, como en el laboratorio: puerto solo en 127.0.0.1:3021, Nginx delante
-  (client_max_body_size 60 MB para fotos y vídeo, 300 s de espera por la IA), volúmenes para datos y subidas,
-  restart unless-stopped, clave fuera del código (.env, no se sube a Git), SECRET_KEY para varios procesos.
-- Vídeo solo MP4/MOV: su duración se lee del propio archivo (caja "mvhd") sin instalar programas extra.
--->
+Hice que la IA eligiera en qué partidas se basa el precio para no depender de los cálculos de la IA: un código calcula
+el precio en base a las elecciones de la IA.
+
+Las partidas de CYPE son fiables y gratis, y cada autónomo puede poner sus precios.
+
+Elegimos Python porque con Flask se nos hace más sencillo y, con su poco código y fácil de entender, nos costará menos
+aplicar soluciones.
+
+Separamos el material de la mano de obra para que los recargos por horario no se apliquen también al precio de los
+objetos y no haya dobles cobros.
+
+Admitimos vídeos en MP4 y MOV porque, aparte de ser los más comunes en los móviles, llevan su duración escrita en el
+archivo.
+
+La web está montada en la VM con Docker, Gunicorn y Nginx, igual que en las prácticas anteriores: el contenedor solo
+escucha dentro de la VM y Nginx recibe las visitas, y la clave de la IA está fuera del código.
+
 
 ## 5. Comprobaciones, errores y límites
 ✍️ (resume y enlaza a [PRUEBAS.md](../maqueta/PRUEBAS.md))
