@@ -71,19 +71,29 @@ escucha dentro de la VM y Nginx recibe las visitas, y la clave de la IA está fu
 
 
 ## 5. Comprobaciones, errores y límites
-✍️ (resume y enlaza a [PRUEBAS.md](../maqueta/PRUEBAS.md))
+El detalle de cada prueba, con lo esperado y lo obtenido, está en [PRUEBAS.md](../maqueta/PRUEBAS.md).
 
-<!-- Datos a cubrir:
-- 13 pruebas automáticas OK; pruebas manuales OK (evidencias 03-08).
-- Tiempo: 0,5 min en la prueba desde la VM; 5-23 s de IA en los casos → cumple < 15 min.
-- Precisión: 1 de 3 casos dentro del ±10 % (C3 −1,4 %; C1 −24,1 %, IVA dudoso; C2 +30,5 %, la IA suma horas a un
-  desatasco). Casos provisionales de fuente pública, no reales.
-- Límites: precisión depende de la tarifa; plan gratuito a veces saturado; HTTP sin cifrar; fotos no salen en el PDF;
-  respuestas de la IA pueden variar; solo MP4/MOV.
-- Errores durante el desarrollo: modelo gemini-2.5-flash ya no disponible; mano de obra duplicada (corregido);
-  puerto 3021 en el PC por el .env (corregido); comandos de la VM ejecutados en el PC; clave visible en una captura
-  (cambiada y borrada).
--->
+**Qué se ha probado y cómo salió:**
+- 13 pruebas automáticas, todas correctas: recorrido, formatos, vídeo largo, cálculo, «Mi tarifa», PDF y fallos de la IA.
+- Pruebas manuales en el navegador y desde la VM (evidencias 03 a 08); DEV, PRUEBAS y ENSAYO no se tocaron.
+- Tiempo: cumple de sobra el objetivo de menos de 15 minutos (0,5 minutos en la prueba completa; la IA tarda entre 5 y
+  23 segundos).
+- Precisión: 1 de 3 casos dentro del ±10 %. La fuga sale bien (−1,4 %); el termo se desvía un −24 %, pero la fuente no
+  dice si su precio lleva IVA; el desatasco se desvía un +30 % porque la IA suma horas que ya estaban incluidas. Los
+  casos son de una página pública, no de un fontanero.
+
+**Límites conocidos:**
+- La precisión depende de que cada autónomo ponga sus precios reales.
+- El plan gratuito de Gemini a veces se satura.
+- La web va por HTTP sin cifrar.
+- Las fotos no salen en el PDF.
+- La IA puede dar respuestas distintas con la misma entrada.
+
+**Errores que salieron durante el desarrollo:**
+- El modelo de Gemini que pensábamos usar ya no estaba disponible para cuentas nuevas; se cambió por otro gratuito con
+  uno de reserva.
+- Se cobraba dos veces la mano de obra; se corrigió.
+- La clave de la IA se vio en una captura; se cambió por una nueva y se borró la captura.
 
 ## 6. Recursos y costes: maqueta frente a producto
 ✍️
