@@ -9,4 +9,5 @@ necesidad hasta una maqueta funcional.
 | 2 · Maqueta (dossier) | [dossier/02-maqueta.md](dossier/02-maqueta.md) |
 | 2 · Maqueta (código e instrucciones) | [maqueta/README.md](maqueta/README.md) |
 | Evidencias | [evidencias/](evidencias/README.md) |
+| Presentación (guion) | [presentacion/guion.md](presentacion/guion.md) |
 | Registro diario | [diario.md](diario.md) |
