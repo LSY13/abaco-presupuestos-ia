@@ -146,3 +146,7 @@ Estas estimaciones suponen una sola persona a jornada completa que, como en la m
 desarrollar. Con los pasos 1 a 6 se tendría en unas 7 semanas (hasta 7 y media si el paso 1 se alarga) un producto
 mínimo listo para vender, y las ampliaciones del paso 7 vendrían después. Lo más sensato es empezar por los pasos 1 y 2,
 porque si los fontaneros no muestran interés o la precisión no mejora, no compensa construir el resto.
+
+---
+
+*Desarrollo y redacción apoyados en IA (Claude), según el método recomendado en la guía; decisiones, estimaciones y textos principales del autor.*
