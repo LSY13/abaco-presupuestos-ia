@@ -121,13 +121,26 @@ Idea clave: con unos 18 suscriptores se cubren el mantenimiento más caro, el se
 se vuelve rentable con pocos clientes.
 
 ## 7. Siguientes pasos para convertirlo en producto
-✍️ (la guía pide qué falta, qué recursos requiere y cuánto trabajo estimas, con tus supuestos)
+1. **Validar la herramienta con fontaneros reales:** en uno o dos días, hablar con entre 5 y 10 profesionales para
+   reunir de 10 a 20 trabajos reales con su precio y preguntarles si pagarían por el servicio, con un coste que se
+   limita a tiempo y contactos.
+2. **Mejorar la precisión:** en una semana y media, corregir que la IA sume horas ya incluidas, ampliar el catálogo a
+   entre 30 y 40 partidas y repetir la prueba hasta que la mayoría de casos queden dentro del ±10 %, con trabajo de
+   desarrollo y los casos reales reunidos en el paso 1.
 
-<!-- Datos a cubrir (los tiempos son tuyos; pon tus estimaciones y márcalas como tales):
-- Validar con fontaneros reales: casos reales, precios, disposición a pagar.
-- Mejorar la precisión: corregir las horas extra en trabajos con mano de obra incluida; más partidas; probar con más casos.
-- Cuentas de usuario (cada autónomo con su tarifa y sus presupuestos), HTTPS y dominio, copias de seguridad.
-- Cobro con Stripe (suscripción y pago por uso).
-- Cumplimiento legal: contratos de encargo del tratamiento (RGPD), aviso legal y cookies (LSSI), aviso de IA (art. 50).
-- Ampliaciones: WhatsApp, otros oficios, particulares, vídeo con audio, fotos en el PDF.
--->
+3. **Añadir cuentas de usuario:** en una semana y media, incorporar registro, inicio de sesión y contraseñas cifradas
+   para que cada autónomo tenga su tarifa, los datos de su empresa y su historial. Se necesita una base de datos
+   (PostgreSQL o SQLite).
+4. **Integrar el cobro con Stripe:** en una semana y media, añadir la suscripción de 35 € al mes y el pago de 5,99 € por
+   uso, con avisos de pago y facturas. Se necesita una cuenta de Stripe.
+5. **Publicar la web en Internet:** en una semana, montarla en un servidor de Hetzner con su propio dominio, HTTPS
+   gratuito con Let's Encrypt, copias de seguridad y vigilancia de caídas, con un coste de unos 6 € al mes por el
+   servidor y de 10 a 15 € al año por el dominio.
+6. **Cumplir con la normativa legal:** en una semana, preparar el contrato de encargo del tratamiento, el aviso legal,
+   la política de privacidad, la de cookies y el aviso de uso de IA, partiendo de las plantillas de la AEPD y,
+   preferiblemente, con la revisión de un asesor, cuyo coste habrá que consultar.
+7. **Ampliar las funciones:** incorporar WhatsApp, abrir la herramienta a otros oficios y a particulares, admitir vídeos
+   con audio e incluir las fotos en el PDF. Harán falta trabajo de desarrollo y la API de WhatsApp, que se paga por
+   mensaje, y llevará varias semanas según cuántas ampliaciones se hagan.
+
+✍️ Falta: supuesto general y total
