@@ -121,7 +121,8 @@ Idea clave: con unos 18 suscriptores se cubren el mantenimiento más caro, el se
 se vuelve rentable con pocos clientes.
 
 ## 7. Siguientes pasos para convertirlo en producto
-1. **Validar la herramienta con fontaneros reales:** en uno o dos días, hablar con entre 5 y 10 profesionales para
+1. **Validar la herramienta con fontaneros reales:** en uno o dos días si los contactos tienen disponibilidad y ganas
+   de responder (si no, puede llegar a una semana), hablar con entre 5 y 10 profesionales para
    reunir de 10 a 20 trabajos reales con su precio y preguntarles si pagarían por el servicio, con un coste que se
    limita a tiempo y contactos.
 2. **Mejorar la precisión:** en una semana y media, corregir que la IA sume horas ya incluidas, ampliar el catálogo a
@@ -143,4 +144,7 @@ se vuelve rentable con pocos clientes.
    con audio e incluir las fotos en el PDF. Harán falta trabajo de desarrollo y la API de WhatsApp, que se paga por
    mensaje, y llevará varias semanas según cuántas ampliaciones se hagan.
 
-✍️ Falta: supuesto general y total
+Estas estimaciones suponen una sola persona a jornada completa que, como en la maqueta, se apoya en la IA para
+desarrollar. Con los pasos 1 a 6 se tendría en unas 7 semanas (hasta 7 y media si el paso 1 se alarga) un producto
+mínimo listo para vender, y las ampliaciones del paso 7 vendrían después. Lo más sensato es empezar por los pasos 1 y 2,
+porque si los fontaneros no muestran interés o la precisión no mejora, no compensa construir el resto.
