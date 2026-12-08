@@ -71,29 +71,35 @@ escucha dentro de la VM y Nginx recibe las visitas, y la clave de la IA está fu
 
 
 ## 5. Comprobaciones, errores y límites
-El detalle de cada prueba, con lo esperado y lo obtenido, está en [PRUEBAS.md](../maqueta/PRUEBAS.md).
+Pasé 13 pruebas automáticas y todas salieron correctas. Cubren el recorrido completo, los formatos, un vídeo largo, el
+cálculo, la opción «Mi tarifa», el PDF y los fallos de la IA. También hice pruebas manuales en el navegador y desde la
+VM, que están documentadas en las evidencias 03 a 08. Los entornos DEV, PRUEBAS y ENSAYO no se tocaron. El detalle de
+cada prueba, con lo esperado y lo obtenido, está en [PRUEBAS.md](../maqueta/PRUEBAS.md).
 
-**Qué se ha probado y cómo salió:**
-- 13 pruebas automáticas, todas correctas: recorrido, formatos, vídeo largo, cálculo, «Mi tarifa», PDF y fallos de la IA.
-- Pruebas manuales en el navegador y desde la VM (evidencias 03 a 08); DEV, PRUEBAS y ENSAYO no se tocaron.
-- Tiempo: cumple de sobra el objetivo de menos de 15 minutos (0,5 minutos en la prueba completa; la IA tarda entre 5 y
-  23 segundos).
-- Precisión: 1 de 3 casos dentro del ±10 %. La fuga sale bien (−1,4 %); el termo se desvía un −24 %, pero la fuente no
-  dice si su precio lleva IVA; el desatasco se desvía un +30 % porque la IA suma horas que ya estaban incluidas. Los
-  casos son de una página pública, no de un fontanero.
+**Resultados**
 
-**Límites conocidos:**
-- La precisión depende de que cada autónomo ponga sus precios reales.
+El objetivo de tiempo, que era de menos de 15 minutos, se cumple de sobra. La prueba completa tardó medio minuto y la IA
+responde en un tiempo de entre 5 y 23 segundos.
+
+La precisión es el punto débil: de los 3 casos, solo 1 quedó dentro del margen de ±10 %.
+- El presupuesto de la fuga acierta, con una desviación del −1,4 %.
+- En el del termo hay un −24 %, pero la fuente no aclara si su precio incluye IVA.
+- En el del desatasco hay un +30 %, porque la IA vuelve a sumar horas que ya estaban incluidas.
+
+Además, los casos de referencia salen de una página pública, no de un fontanero real.
+
+**Límites conocidos**
+- La precisión depende de que cada autónomo introduzca sus precios reales.
 - El plan gratuito de Gemini a veces se satura.
-- La web va por HTTP sin cifrar.
-- Las fotos no salen en el PDF.
+- La web funciona por HTTP, sin cifrar.
+- Las fotos no aparecen en el PDF.
 - La IA puede dar respuestas distintas con la misma entrada.
 
-**Errores que salieron durante el desarrollo:**
-- El modelo de Gemini que pensábamos usar ya no estaba disponible para cuentas nuevas; se cambió por otro gratuito con
-  uno de reserva.
-- Se cobraba dos veces la mano de obra; se corrigió.
-- La clave de la IA se vio en una captura; se cambió por una nueva y se borró la captura.
+**Errores durante el desarrollo**
+
+Durante el desarrollo surgieron problemas que se resolvieron. El modelo de Gemini previsto ya no estaba disponible, así
+que cambié a otro. Detecté que la mano de obra se cobraba dos veces y lo corregí. Además, la clave de la IA quedó a la
+vista en una captura, así que la sustituí por una nueva.
 
 ## 6. Recursos y costes: maqueta frente a producto
 La maqueta no cuesta nada porque solo usa recursos gratuitos: Gemini en su plan gratuito, el generador de precios de
