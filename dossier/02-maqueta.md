@@ -1,7 +1,5 @@
 # Maqueta: funcionamiento, decisiones técnicas y siguientes pasos
 
-> **Cómo usar este esqueleto:** en cada apartado escribe tu texto donde pone ✍️. Debajo tienes los **datos que
-> conviene cubrir**: son recordatorios, no texto para copiar. Bórralos cuando termines cada apartado.
 
 ## 1. Qué es y para quién
 Es una página web de presupuestación de reformas y arreglos del hogar. Está ejemplificada con fontanería, pero puede
