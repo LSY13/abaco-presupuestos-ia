@@ -76,7 +76,11 @@ Proyecto `presupuestos`, contenedor en `127.0.0.1:3021` de la VM, Nginx delante 
 .\.venv\Scripts\python.exe -m pytest pruebas
 ```
 
-## Probarla en el PC (mientras no está en la VM)
+## Probarla en el PC (sin la VM)
+1. Crear el entorno e instalar: `py -m venv .venv` y `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+2. Copiar `.env.example` a `.env` y poner la clave de Gemini en `GEMINI_API_KEY` (sin ella todo funciona salvo
+   «Analizar con IA»).
+3. Arrancar:
 ```powershell
 cd C:\Users\ghall\abaco-proyecto\maqueta
 .\.venv\Scripts\python.exe app\app.py
