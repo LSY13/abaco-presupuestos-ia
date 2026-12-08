@@ -96,15 +96,23 @@ El detalle de cada prueba, con lo esperado y lo obtenido, está en [PRUEBAS.md](
 - La clave de la IA se vio en una captura; se cambió por una nueva y se borró la captura.
 
 ## 6. Recursos y costes: maqueta frente a producto
-✍️
+La maqueta no cuesta nada porque solo usa recursos gratuitos: Gemini en su plan gratuito, el generador de precios de
+CYPE con un registro gratuito y una máquina virtual en VirtualBox en un ordenador propio.
 
-<!-- Datos a cubrir (los detalles y fuentes están en 01-investigacion.md, apartado 4):
-- Maqueta: 0 € (Gemini gratis, CYPE gratis, VM en VirtualBox).
-- Producto: Claude Sonnet ~0,08 $ por presupuesto (estimación); Hetzner CX23 ~5,49-5,99 €/mes + IVA; Stripe 1,5 % +
-  0,25 € por cobro; CYPE licencia por revisar; mantenimiento 30 h/mes (al escalar 12-15 €/h ≈ 360-450 €/mes);
-  dominio y certificado HTTPS (Let's Encrypt es gratis).
-- Ingresos: 35 €/mes o 5,99 € por uso.
--->
+El producto final sí tiene costes, aunque los técnicos son bajos. Según las estimaciones, la IA (Claude Sonnet) cuesta
+unos 0,08 $ por presupuesto y el servidor en Hetzner unos 6 € al mes más IVA. El certificado HTTPS es gratuito con
+Let's Encrypt. Stripe cobra un 1,5 % más 0,25 € por cada pago. La licencia de CYPE está aún por revisar, y no haría
+falta si cada autónomo usa su propia tarifa de precios.
+
+El mayor gasto es el mantenimiento, de unas 30 horas al mes. Cuando el proyecto crezca se podrá delegar a 12-15 €/hora,
+lo que supone entre 360 y 450 € al mes.
+
+Los ingresos vienen de una suscripción de 35 € al mes o de un pago de 5,99 € por presupuesto, los dos con IVA incluido.
+
+Idea clave: con unos 18 suscriptores se cubren el mantenimiento más caro, el servidor, las comisiones de Stripe y la IA
+(estimación: de cada suscripción quedan unos 28,93 € sin IVA; tras Stripe y unos 20 presupuestos al mes de IA, unos
+26,7 €; 457 € de gastos fijos / 26,7 € ≈ 18). El servidor y la IA cuestan muy poco en comparación, así que el proyecto
+se vuelve rentable con pocos clientes.
 
 ## 7. Siguientes pasos para convertirlo en producto
 ✍️ (la guía pide qué falta, qué recursos requiere y cuánto trabajo estimas, con tus supuestos)

@@ -141,7 +141,7 @@ por ejemplo si hay menos o más trabajo del que se solicitó.
 
 **A qué clientes se ofrecería:** pequeñas empresas, pymes o autónomos con alta demanda de presupuestos.
 
-**Cómo se cobraría:** suscripción de unos 35 € al mes, o pago por uso de 5,99 € por sesión.
+**Cómo se cobraría:** suscripción de unos 35 € al mes, o pago por uso de 5,99 € por sesión (IVA incluido en los dos).
 
 **Costes aproximados** (marcar cada estimación y su supuesto)
 
