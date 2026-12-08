@@ -6,6 +6,7 @@ necesidad hasta una maqueta funcional.
 | Fase | Documento |
 |---|---|
 | 1 · Investigación y elección | [dossier/01-investigacion.md](dossier/01-investigacion.md) |
-| 2 · Maqueta | [maqueta/README.md](maqueta/README.md) |
+| 2 · Maqueta (dossier) | [dossier/02-maqueta.md](dossier/02-maqueta.md) |
+| 2 · Maqueta (código e instrucciones) | [maqueta/README.md](maqueta/README.md) |
 | Evidencias | [evidencias/](evidencias/README.md) |
 | Registro diario | [diario.md](diario.md) |
