@@ -14,3 +14,4 @@ Capturas del desarrollo. Ninguna muestra claves ni datos reales de clientes.
 | [07a](07a-comprobar-sitio-presupuestos-3021-dev.png) · [07b](07b-comprobar-sitio-pruebas-ensayo.png) | Desde el PC: presupuestos OK, el 3021 sin respuesta desde fuera, y DEV, PRUEBAS y ENSAYO sin cambios |
 | [08](08-presupuesto-desde-la-vm.png) | Presupuesto completo desde la VM (franja de noche, +50 % sobre la mano de obra) en 0,5 minutos |
 | [Fallo de la tarifa](fallo-tarifa/20261218-1734/resultado.md) ([antes](fallo-tarifa/20261218-1734/1-antes-25.52.pdf) · [después](fallo-tarifa/20261218-1734/2-despues-40.pdf)) | Antes de corregirlo: el mismo presupuesto pasa de 364,74 a 391,02 € al cambiar la tarifa. Se repite con `maqueta/pruebas/reproducir_fallo_tarifa.py` |
+| [Fallo de la tarifa, a mano](fallo-tarifa/20261218-1742-manual/resultado.md) | La misma comprobación hecha en el navegador contra la VM, con Gemini: de 410,43 a 445,47 € con el mismo número |

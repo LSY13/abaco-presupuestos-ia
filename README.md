@@ -10,6 +10,7 @@ necesidad hasta una maqueta funcional.
 | 2 · Maqueta (código e instrucciones) | [maqueta/README.md](maqueta/README.md) |
 | Segunda fase · Comparación y plan de prueba | [dossier/03-comparacion.docx](dossier/03-comparacion.docx) |
 | Segunda fase · Fallo de la tarifa reproducido | [resultado](evidencias/fallo-tarifa/20261218-1734/resultado.md) |
+| Segunda fase · Fallo de la tarifa, prueba a mano | [resultado](evidencias/fallo-tarifa/20261218-1742-manual/resultado.md) |
 | Evidencias | [evidencias/](evidencias/README.md) |
 | Presentación (guion) | [presentacion/guion.md](presentacion/guion.md) |
 | Registro diario | [diario.md](diario.md) |
