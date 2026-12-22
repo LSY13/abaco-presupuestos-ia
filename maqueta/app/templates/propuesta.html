@@ -1,26 +1,46 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h2>Presupuesto {{ numero }}</h2>
-<p class="nota">Válido durante {{ validez }} días.</p>
+<h2>Borrador del presupuesto {{ numero }}</h2>
+<p class="nota">Válido durante {{ validez }} días. Revisa y corrige el borrador antes de descargarlo.</p>
 <p><strong>Diagnóstico:</strong> {{ p.diagnostico }}</p>
 <p><strong>Confianza de la IA:</strong> {{ p.confianza }} · <strong>Franja:</strong> {{ franja }}
   (recargo {{ c.recargo }} % sobre la mano de obra)</p>
 
+{% if problemas %}
+<div class="error">
+  <strong>Antes de emitir, corrige:</strong>
+  <ul>{% for x in problemas %}<li>{{ x }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% if guardado %}<p class="ok">Horas corregidas. El precio se ha vuelto a calcular.</p>{% endif %}
+
 <table>
-  <tr><th>Partida</th><th>Cantidad</th><th>Precio ud.</th><th>Importe</th></tr>
+  <tr><th>Partida</th><th>Cantidad</th><th>Material ud.</th><th>Mano de obra ud.</th><th>Importe</th></tr>
   {% for l in c.lineas %}
   <tr>
     <td>{{ l.codigo }} · {{ l.descripcion }}<br><span class="nota">{{ l.motivo }}</span></td>
-    <td>{{ l.cantidad }} {{ l.unidad }}</td><td>{{ "%.2f" | format(l.unitario) }} €</td><td>{{ "%.2f" | format(l.importe) }} €</td>
+    <td>{{ l.cantidad }} {{ l.unidad }}</td>
+    <td>{{ "%.2f" | format(l.material) }} €</td><td>{{ "%.2f" | format(l.mano_obra) }} €</td>
+    <td>{{ "%.2f" | format(l.importe) }} €</td>
   </tr>
   {% else %}
-  <tr><td colspan="4">La IA no ha propuesto partidas del catálogo.</td></tr>
+  <tr><td colspan="5">No hay partidas del catálogo.</td></tr>
   {% endfor %}
+  <tr><th colspan="4">Total de las partidas (ya incluye su mano de obra)</th><th>{{ "%.2f" | format(c.partidas) }} €</th></tr>
   <tr>
-    <td>Mano de obra adicional ({{ c.precio_hora }} €/h)</td><td>{{ c.minimo.horas }}–{{ c.maximo.horas }} h</td><td></td>
+    <td colspan="2">Mano de obra adicional ({{ c.precio_hora }} €/h)</td><td colspan="2">{{ c.minimo.horas }}–{{ c.maximo.horas }} h</td>
     <td>{{ "%.2f" | format(c.minimo.mano_obra_extra) }}–{{ "%.2f" | format(c.maximo.mano_obra_extra) }} €</td>
   </tr>
 </table>
+
+<form method="post" action="{{ url_for('corregir_horas') }}">
+  <h3>Horas adicionales</h3>
+  <p class="nota">Solo para trabajo que no cubre ninguna partida. Pon 0 si el precio de las partidas ya lo incluye todo.
+    {% if p.horas_ia %}La IA propuso {{ p.horas_ia[0] }}–{{ p.horas_ia[1] }} h.{% endif %}</p>
+  <label>Mínimo (h) <input name="horas_min" value="{{ p.horas_min }}" inputmode="decimal" required></label>
+  <label>Máximo (h) <input name="horas_max" value="{{ p.horas_max }}" inputmode="decimal" required></label>
+  <button type="submit">Recalcular</button>
+</form>
 
 <table class="totales">
   <tr><th></th><th>Mínimo</th><th>Máximo</th></tr>
@@ -37,7 +57,11 @@
 {% endif %}
 
 <p class="aviso-pie">Presupuesto generado con ayuda de IA y revisado por el profesional.</p>
+{% if problemas %}
+<p><span class="boton desactivado">Descargar PDF</span> <span class="nota">Corrige el borrador para poder descargarlo.</span></p>
+{% else %}
 <p><a class="boton" href="{{ url_for('presupuesto_pdf') }}">Descargar PDF</a></p>
+{% endif %}
 <p class="nota">Tiempo desde el inicio de la consulta: {{ "%.1f" | format(minutos) }} min · modelo {{ p.modelo }}</p>
 <a href="{{ url_for('inicio') }}">Nueva consulta</a>
 {% endblock %}

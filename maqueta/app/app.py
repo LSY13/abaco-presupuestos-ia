@@ -145,31 +145,66 @@ def analizar():
     return redirect(url_for("propuesta"))
 
 
-def presupuesto_actual():
-    """Propuesta de la IA y precio calculado de la consulta en curso, o None si aún no hay propuesta."""
+def leer_propuesta():
+    """Propuesta guardada de la consulta en curso (la de la IA, con las correcciones del profesional), o None."""
     if "consulta" not in session or not (carpeta_consulta() / "propuesta.json").exists():
         return None
-    datos = json.loads((carpeta_consulta() / "propuesta.json").read_text(encoding="utf-8"))
-    t = tarifa()
-    precio = calculo.calcular(datos, partidas(), t, session["franja"])
-    for linea, p in zip(precio["lineas"], datos["partidas"]):
-        linea["motivo"] = p["motivo"]
-    return datos, precio, t
+    return json.loads((carpeta_consulta() / "propuesta.json").read_text(encoding="utf-8"))
+
+
+def presupuesto_actual():
+    """Propuesta, precio calculado, tarifa y problemas que impiden emitir; None si aún no hay propuesta."""
+    datos = leer_propuesta()
+    if datos is None:
+        return None
+    t, catalogo = tarifa(), partidas()
+    problemas = calculo.revisar(datos, catalogo)
+    precio = calculo.calcular(datos, catalogo, t, session["franja"])
+    motivos = {p["codigo"]: p.get("motivo", "") for p in datos["partidas"]}
+    for linea in precio["lineas"]:
+        linea["motivo"] = motivos.get(linea["codigo"], "")
+    return datos, precio, t, problemas
 
 
 def numero_presupuesto():
     return f"P-{time.strftime('%Y%m%d', time.localtime(session['inicio']))}-{session['consulta'][:6].upper()}"
 
 
-@app.get("/propuesta")
-def propuesta():
+def pagina_propuesta(error=None, estado=200, guardado=False):
     actual = presupuesto_actual()
     if not actual:
         return redirect(url_for("inicio"))
-    datos, precio, t = actual
+    datos, precio, t, problemas = actual
     minutos = (time.time() - session["inicio"]) / 60
     return render_template("propuesta.html", p=datos, c=precio, franja=t["franjas"][session["franja"]],
-                           minutos=minutos, numero=numero_presupuesto(), validez=t["validez_dias"])
+                           minutos=minutos, numero=numero_presupuesto(), validez=t["validez_dias"],
+                           problemas=problemas, error=error, guardado=guardado), estado
+
+
+@app.get("/propuesta")
+def propuesta():
+    return pagina_propuesta()
+
+
+@app.post("/propuesta/horas")
+def corregir_horas():
+    """El profesional corrige las horas adicionales; el precio se vuelve a calcular en el servidor."""
+    datos = leer_propuesta()
+    if datos is None:
+        return redirect(url_for("inicio"))
+    try:
+        minimo = float(request.form["horas_min"].replace(",", "."))
+        maximo = float(request.form["horas_max"].replace(",", "."))
+    except (KeyError, ValueError):
+        return pagina_propuesta("Escribe las horas con números, por ejemplo 1 o 1,5.", 400)
+    if minimo < 0 or maximo < 0:
+        return pagina_propuesta("Las horas adicionales no pueden ser negativas.", 400)
+    if minimo > maximo:
+        return pagina_propuesta(f"Las horas mínimas ({minimo:g} h) no pueden ser más que las máximas ({maximo:g} h).", 400)
+    datos.setdefault("horas_ia", [datos["horas_min"], datos["horas_max"]])  # lo que propuso la IA, para comparar
+    datos["horas_min"], datos["horas_max"] = round(minimo, 2), round(maximo, 2)
+    (carpeta_consulta() / "propuesta.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+    return pagina_propuesta(guardado=True)
 
 
 @app.get("/presupuesto.pdf")
@@ -177,7 +212,9 @@ def presupuesto_pdf():
     actual = presupuesto_actual()
     if not actual:
         return redirect(url_for("inicio"))
-    datos, precio, t = actual
+    datos, precio, t, problemas = actual
+    if problemas:  # no se emite un PDF vacío, a cero o con el rango invertido
+        return pagina_propuesta("No se puede descargar el PDF hasta corregir lo que se indica.", 409)
     numero = numero_presupuesto()
     contenido = pdf.generar(numero, t["empresa"], t["validez_dias"], datos, precio, t["franjas"][session["franja"]])
     return send_file(io.BytesIO(contenido), mimetype="application/pdf", as_attachment=True,

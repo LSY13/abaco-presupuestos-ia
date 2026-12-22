@@ -23,3 +23,5 @@ nav a { text-decoration: underline; }
 table + table { margin-top: 12px; }
 .boton { display: inline-block; padding: 10px 20px; border-radius: 6px; background: var(--azul); color: #fff; text-decoration: none; }
 footer { text-align: center; font-size: .8rem; color: #666; padding: 24px 16px; }
+.boton.desactivado { background: #9aa5ad; cursor: not-allowed; }
+input[inputmode=decimal] { width: 6em; }

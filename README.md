@@ -11,6 +11,7 @@ necesidad hasta una maqueta funcional.
 | Segunda fase · Comparación y plan de prueba | [dossier/03-comparacion.pdf](dossier/03-comparacion.pdf) |
 | Segunda fase · Fallo de la tarifa reproducido | [resultado](evidencias/fallo-tarifa/20261218-1734/resultado.md) |
 | Segunda fase · Fallo de la tarifa, prueba a mano | [resultado](evidencias/fallo-tarifa/20261218-1742-manual/resultado.md) |
+| Segunda fase · Borrador editable: desatasco antes y después (22 dic) | [resultado](evidencias/borrador-editable/20261222-1053/resultado.md) |
 | Evidencias | [evidencias/](evidencias/README.md) |
 | Presentación (guion) | [presentacion/guion.md](presentacion/guion.md) |
 | Registro diario | [diario.md](diario.md) |
